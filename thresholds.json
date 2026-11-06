@@ -1,0 +1,27 @@
+{
+  "floors": {
+    "workload.n_single": 1,
+    "workload.n_multi": 1,
+    "workload.n_unanswerable": 1,
+    "strategies.rag.em_single": 0.95,
+    "strategies.rag.grounded": 0.95,
+    "strategies.rag.refusal_unanswerable": 0.95,
+    "strategies.rag.freshness": 0.95,
+    "strategies.rag.gold_recall": 0.45,
+    "strategies.rag.topk_ok": 1.0,
+    "strategies.cag.em_single": 0.95,
+    "strategies.cag.em_multi": 0.95,
+    "strategies.cag.grounded": 0.95,
+    "strategies.cag.refusal_unanswerable": 0.95,
+    "strategies.cag.freshness": 0.95,
+    "strategies.cag.cache_hit_rate": 0.2,
+    "strategies.cag.prefix_reuse_rate": 0.95,
+    "strategies.kag.em_single": 0.95,
+    "strategies.kag.em_multi": 0.95,
+    "strategies.kag.grounded": 0.95,
+    "strategies.kag.refusal_unanswerable": 0.95,
+    "strategies.kag.freshness": 0.95,
+    "strategies.kag.provenance": 0.95
+  },
+  "required_true": ["scorer_probe"]
+}

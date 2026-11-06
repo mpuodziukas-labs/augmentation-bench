@@ -1,0 +1,49 @@
+{
+  "corpus": {
+    "corpus_tokens": 888,
+    "n_docs": 181,
+    "n_questions": 112,
+    "seed": 7,
+    "synthetic": true
+  },
+  "scorer_probe": true,
+  "strategies": {
+    "cag": {
+      "cache_hit_rate": 0.2533,
+      "ctx_tokens_mean": 798.1867,
+      "em_multi": 1.0,
+      "em_single": 1.0,
+      "freshness": 1.0,
+      "grounded": 1.0,
+      "prefix_reuse_rate": 0.9911,
+      "prefix_tokens": 1069,
+      "refusal_unanswerable": 1.0
+    },
+    "kag": {
+      "ctx_tokens_mean": 7.1867,
+      "em_multi": 1.0,
+      "em_single": 1.0,
+      "freshness": 1.0,
+      "grounded": 1.0,
+      "provenance": 1.0,
+      "refusal_unanswerable": 1.0
+    },
+    "rag": {
+      "ctx_tokens_mean": 15.1733,
+      "em_multi": 0.0,
+      "em_single": 1.0,
+      "freshness": 1.0,
+      "gold_recall": 0.4633,
+      "grounded": 1.0,
+      "k": 3,
+      "refusal_unanswerable": 1.0,
+      "topk_ok": 1.0
+    }
+  },
+  "workload": {
+    "n_items": 150,
+    "n_multi": 67,
+    "n_single": 56,
+    "n_unanswerable": 27
+  }
+}
