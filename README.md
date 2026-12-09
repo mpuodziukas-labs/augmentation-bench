@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/mpuodziukas-labs/augmentation-bench/actions/workflows/ci.yml/badge.svg)](https://github.com/mpuodziukas-labs/augmentation-bench/actions/workflows/ci.yml)
 
+Result: `python3 -m pytest -q` prints `25 passed`.
+
 Quickstart: `bash scripts/verify.sh` prints `GREEN` (details: [Verify in 60s](#verify-in-60s)).
 
 Proves: RAG, CAG and KAG can be compared on one synthetic corpus by a deterministic, offline harness (no model, no network) whose results are byte-identical across runs and whose gate turns RED on planted defects.
