@@ -11,7 +11,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install pytest
-      - run: python -m pytest -q
+      - run: make test
+      - run: make check
       - run: shellcheck scripts/verify.sh
-      - run: bash scripts/verify.sh
-      - run: bash scripts/verify.sh --selftest
+      - run: make mutants
