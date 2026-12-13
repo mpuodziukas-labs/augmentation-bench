@@ -61,7 +61,7 @@ All three strategies share one small question grammar and one fact grammar (`com
 ## Verify in 60s
 
 ```
-python3 -m pip install pytest
+python3 -m pip install --require-hashes -r requirements-dev.txt
 python3 -m pytest -q
 bash scripts/verify.sh              # gate + two byte-identical runs + committed receipt
 bash scripts/verify.sh --selftest   # planted defects must each turn RED, clean control GREEN
