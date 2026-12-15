@@ -1,6 +1,6 @@
 # augmentation-bench
 
-Proves: RAG, CAG and KAG can be compared on one synthetic corpus by a deterministic, offline harness (no model, no network) whose results are byte-identical across runs and whose gate turns RED on planted defects.
+Shows: RAG, CAG and KAG can be compared on one synthetic corpus by a deterministic, offline harness (no model, no network) whose results are byte-identical across runs and whose gate turns RED on planted defects.
 
 Requirements: Python 3, pytest.
 
@@ -8,7 +8,7 @@ Requirements: Python 3, pytest.
 
 Result: `python3 -m pytest -q` prints `25 passed`.
 
-Quickstart: `bash scripts/verify.sh` prints `GREEN` (details: [Verify in 60s](#verify-in-60s)).
+Quickstart: `bash scripts/verify.sh` prints `GREEN` (details: [Run it in 60s](#verify-in-60s)).
 
 ## Honesty Statement
 
@@ -58,7 +58,7 @@ All three strategies share one small question grammar and one fact grammar (`com
 - **Choose CAG** when the corpus is small and stable, questions repeat, and you want multi-hop answers without building structure. It is the most expensive per miss in context, and its cache key must change when the corpus changes (the freshness metric guards this).
 - **Choose KAG** when questions chain across entities and you need auditable provenance. It has the lowest context and full multi-hop accuracy here, at the cost of extracting and maintaining a graph.
 
-## Verify in 60s
+## Run it in 60s
 
 ```
 python3 -m pip install --require-hashes -r requirements-dev.txt
