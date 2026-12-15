@@ -14,6 +14,12 @@ Quickstart: `bash scripts/verify.sh` prints `GREEN` (details: [Run it in 60s](#v
 
 The corpus is synthetic and seeded, and no model is called, so every number comes from deterministic code. The table shows how the three strategies behave on one shared question grammar and fact grammar. It does not show how any of them performs on a production system or on real documents. See Limitations.
 
+## Quickstart
+
+```sh
+make test
+```
+
 ## What it compares
 
 - **RAG** (`rag.py`): BM25 top-k retrieval, then an extractive answerer that may only use the retrieved documents. One retrieval pass.
