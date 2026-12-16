@@ -1,6 +1,28 @@
 # augmentation-bench
 
-Shows: RAG, CAG and KAG can be compared on one synthetic corpus by a deterministic, offline harness (no model, no network) whose results are byte-identical across runs and whose gate turns RED on planted defects.
+Shows: a deterministic, offline harness (no model, no network) that compares RAG, CAG and KAG on one synthetic corpus. Its results are byte-identical across runs, and its gate turns RED on planted defects.
+
+<!-- if-then:begin sha=2a6446fd -->
+Turns the benchmark gate RED when a retrieval strategy loses groundedness or provenance.
+
+| if | then | expect |
+|---|---|---|
+| you want to see a planted defect (KAG answers carry no path) turn the gate RED | run `bash scripts/planted-demo.sh` | exit 1, last lines below |
+
+```text
+| Path provenance on answers | n/a | n/a | 0.0 |
+| Gold-source recall in top-k | 0.4633 | n/a | n/a |
+GATE: RED
+  BREACH strategies.kag.grounded: measured 0.0 below floor 0.95
+  BREACH strategies.kag.provenance: measured 0.0 below floor 0.95
+```
+
+| caught | limit |
+|---|---|
+| 2 breaches: strategies.kag.grounded 0.0 below floor 0.95; strategies.kag.provenance 0.0 below floor 0.95 | One synthetic corpus and one question grammar with no language model, so scores reflect each strategy structure, not a production system. |
+
+Exit 1 here is the gate holding this repo's own planted cases. It does not grade any other result.
+<!-- if-then:end -->
 
 Requirements: Python 3, pytest.
 
@@ -23,10 +45,10 @@ make test
 ## What it compares
 
 - **RAG** (`rag.py`): BM25 top-k retrieval, then an extractive answerer that may only use the retrieved documents. One retrieval pass.
-- **CAG** (`cag.py`): the whole corpus is preloaded as a prefix keyed by sha256 (a stand-in for a KV cache), answers come from that prefix, and an exact-match answer cache sits on top. Reports cache hit rate and prefix reuse.
+- **CAG** (`cag.py`): the whole corpus is preloaded as a prefix keyed by sha256 (a stand-in for a KV cache). Answers come from that prefix, and an exact-match answer cache sits on top. Reports cache hit rate and prefix reuse.
 - **KAG** (`kag.py`): subject-relation-object triples in an in-memory graph; multi-hop questions are answered by path traversal, and every answer carries its path as provenance.
 - **Harness** (`harness.py`): one task / solver / scorer interface over all three. Writes `results.json` and a sha256 receipt (`results.sha256`).
-- **Corpus** (`gen_corpus.py`): seeded synthetic org (people, teams, projects, cities, noise documents) with questions labeled single-hop or multi-hop (two or three hops), gold answers and gold source ids, plus a corpus-update scenario for freshness.
+- **Corpus** (`gen_corpus.py`): seeded synthetic org (people, teams, projects, cities, noise documents) with questions labeled single-hop or multi-hop (two or three hops). It also has gold answers and gold source ids, plus a corpus-update scenario for freshness.
 
 ## Results (synthetic corpus, seed 7)
 
@@ -47,15 +69,15 @@ The corpus has 181 documents (888 whitespace tokens) and 112 questions. The scor
 | Gold-source recall in top-k | 0.4633 | n/a | n/a |
 <!-- results:end -->
 
-Groundedness means the answer's source ids are a non-empty subset of the gold ids. Context tokens are whitespace tokens of the text each strategy consulted; a CAG answer-cache hit consults nothing, a miss reads the whole prefix (1069 tokens including id tags).
+Groundedness means the answer's source ids are a non-empty subset of the gold ids. Context tokens are whitespace tokens of the text each strategy consulted. A CAG answer-cache hit consults nothing, a miss reads the whole prefix (1069 tokens including id tags).
 
 ## Limitations
 
 All three strategies share one small question grammar and one fact grammar (`common.py`), so there is no language model anywhere. Accuracy here is therefore a property of each strategy's structure, not of any production system. What the table does measure honestly:
 
-- RAG multi-hop is zero because a single retrieval pass finds the first-hop document (the question names the entity) but not the later hops, whose text shares no terms with the question. Gold-source recall in the top-k shows the same gap.
-- CAG gets the multi-hop answers right because it reads everything, and pays for it in context: its mean context per question is far above RAG and KAG. The answer cache only amortizes that cost when questions repeat (here, the cache hit rate shown above).
-- KAG reaches the same accuracy as CAG with the smallest context and a verifiable path on every answer, but only because the corpus is clean enough to extract triples without error.
+- RAG multi-hop is zero because a single retrieval pass finds the first-hop document (the question names the entity) but not the later hops. Their text shares no terms with the question. Gold-source recall in the top-k shows the same gap.
+- CAG gets the multi-hop answers right because it reads everything. It pays for it in context: its mean context per question is far above RAG and KAG. The answer cache only amortizes that cost when questions repeat (here, the cache hit rate shown above).
+- KAG reaches the same accuracy as CAG with the smallest context and a verifiable path on every answer. This holds only because the corpus is clean enough to extract triples without error.
 - Refusal, groundedness and freshness are at the ceiling for all three. They are kept as regression guards, not as differentiators.
 
 ## When to choose which
